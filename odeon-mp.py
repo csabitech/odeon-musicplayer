@@ -15,6 +15,7 @@ class player:
         self.folder = folder
         self.songs = sorted(s for s in folder.rglob("*") if s.suffix.lower() in file_extensions)
         self.volume = 42
+        self.muted = False
         self.process = None
         self.paused = False
         self.ipc = f"/tmp/odeon-musicplayer-{os.getpid}.sock"
@@ -53,6 +54,10 @@ class player:
         self.volume = min(120, max(0, self.volume + delta))
         self.send_mpv({"command": ["set_property", "volume", self.volume]})
 
+    def toggle_mute(self):
+        self.muted = not self.muted
+        self.send_mpv({"command": ["set_property", "mute", self.muted]})
+
     def toggle_pause(self):
         if self.process and self.process.poll() is None:
             self.paused = not self.paused
@@ -66,7 +71,7 @@ class player:
 def draw_ui(screen, player, selected):
     screen.erase()
     screen.addnstr(0, 0, "j/k to select | +/- to change volume | Enter to start | Space to pause | q to close", curses.COLS - 1)
-    screen.addnstr(1, 0, f"Volume: {player.volume}%", curses.COLS - 1)
+    screen.addnstr(1, 0, f"Volume: {player.volume}% | Muted: {'yes' if player.muted else 'no'}", curses.COLS - 1)
     start = max(0, selected - visible_rows // 3)
     end = min(len(player.songs), start + visible_rows)
 
@@ -107,6 +112,8 @@ def main(screen):
                 musicplayer.set_volume(-volume_step)
             elif key == ord("+"):
                 musicplayer.set_volume(volume_step)
+            elif key == ord("m"):
+                musicplayer.toggle_mute()
             elif key == ord(" "):
                 musicplayer.toggle_pause()
     finally:

@@ -45,5 +45,6 @@ chmod +x odeon-mp.py
 ```space``` pause<br>
 ```-``` turn volume down<br>
 ```+``` turn volume up<br>
+```m``` mute<br>
 ```enter``` start<br>
 ```q``` close

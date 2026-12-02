@@ -7,7 +7,7 @@ Browse and play your favorite songs easily within the terminal. The vim motion s
 
 ## Installation
 
-1. Download the dependencies
+### 1. Download the dependencies
 - Debian based distros:
 ```bash
 sudo apt install python3 mpv
@@ -21,20 +21,29 @@ sudo pacman -Syu python mpv
 sudo dnf install python3 mpv
 ```
 
-2. Get Odeon musicplayer
+### 2. Get Odeon musicplayer
 
-- At the top of the page, click the green "Code" button and "Download ZIP"
+- At the top of the page, click "Code" and "[Download ZIP](https://github.com/csabitech/odeon-musicplayer/archive/refs/heads/main.zip)"
 - Unzip and move "odeon-mp.py" into any directory you want
-Alternatively you can also clone the repository to your local machine
+<br>Alternatively you can also clone the repository to your local machine
 
 ## Usage
 
-1. In order to make Odeon executable run the following command:
+### 1. In order to make Odeon executable run the following command:
 ```bash
 chmod +x odeon-mp.py
 ```
 
-2. in the terminal, run:
+### 2. in the terminal, run:
 ```bash
 ./odeon-mp.py
 ```
+
+## Keyboard navigation
+```j``` move down<br>
+```k``` move up<br>
+```space``` pause<br>
+```-``` turn volume down<br>
+```+``` turn volume up<br>
+```enter``` start<br>
+```q``` close
